@@ -31,10 +31,12 @@ export async function onRequestGet(context) {
     const topContributors = contributors
       .filter((user) => user.type !== "Bot")
       .slice(0, MAX_CONTRIBUTORS);
-    const avatars = topContributors.map((contributor) => ({
-      ...contributor,
-      avatarUrl: buildAvatarUrl(contributor.avatar_url),
-    }));
+    const avatars = await Promise.all(
+      topContributors.map(async (contributor) => ({
+        ...contributor,
+        dataUrl: await avatarToDataUrl(contributor.avatar_url),
+      })),
+    );
 
     return svgResponse(renderContributorsSvg(repo, avatars), 200, {
       "Cache-Control": "public, max-age=1800",
@@ -91,10 +93,35 @@ async function fetchContributors(repo, token) {
   return response.json();
 }
 
-function buildAvatarUrl(avatarUrl) {
+async function avatarToDataUrl(avatarUrl) {
   const sizedUrl = new URL(avatarUrl);
   sizedUrl.searchParams.set("size", "64");
-  return sizedUrl.toString();
+
+  const response = await fetch(sizedUrl);
+
+  if (!response.ok) {
+    throw {
+      status: 502,
+      title: "Avatar fetch failed",
+      message: sizedUrl.toString(),
+    };
+  }
+
+  const mimeType = response.headers.get("content-type") || "image/jpeg";
+  const bytes = new Uint8Array(await response.arrayBuffer());
+  return `data:${mimeType};base64,${toBase64(bytes)}`;
+}
+
+function toBase64(bytes) {
+  let binary = "";
+  const chunkSize = 0x8000;
+
+  for (let index = 0; index < bytes.length; index += chunkSize) {
+    const chunk = bytes.subarray(index, index + chunkSize);
+    binary += String.fromCharCode(...chunk);
+  }
+
+  return btoa(binary);
 }
 
 function renderContributorsSvg(repo, contributors) {
@@ -115,7 +142,7 @@ function renderContributorsSvg(repo, contributors) {
         `<clipPath id="${clipId}">`,
         `<circle cx="${x + SIZE / 2}" cy="${y + SIZE / 2}" r="${SIZE / 2}" />`,
         `</clipPath>`,
-        `<image href="${escapeXml(contributor.avatarUrl)}" x="${x}" y="${y}" width="${SIZE}" height="${SIZE}" crossorigin="" clip-path="url(#${clipId})" />`,
+        `<image href="${contributor.dataUrl}" x="${x}" y="${y}" width="${SIZE}" height="${SIZE}" clip-path="url(#${clipId})" />`,
         `<title>${escapeXml(contributor.login)}</title>`,
       ].join("");
     })
