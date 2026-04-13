@@ -1,0 +1,13 @@
+{
+  "name": "ghcontrib",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler pages dev public",
+    "deploy": "wrangler pages deploy public --project-name ghcontrib"
+  },
+  "devDependencies": {
+    "wrangler": "^4.12.0"
+  }
+}
