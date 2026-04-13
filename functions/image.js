@@ -129,6 +129,11 @@ function renderContributorsSvg(repo, contributors) {
   const rows = Math.min(GRID_ROWS, Math.ceil(contributors.length / columns));
   const width = PADDING_X * 2 + columns * SIZE + (columns - 1) * GAP;
   const height = PADDING_Y * 2 + rows * SIZE + (rows - 1) * GAP;
+  const watermark = [
+    `<text x="${width - PADDING_X}" y="${height - 8}" fill="#cbd5e1" opacity="0.2" font-size="10" font-family="ui-sans-serif, system-ui, sans-serif" text-anchor="end">`,
+    `ghcontrib.pages.dev`,
+    `</text>`,
+  ].join("");
 
   const avatars = contributors
     .map((contributor, index) => {
@@ -153,7 +158,9 @@ function renderContributorsSvg(repo, contributors) {
   return [
     `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" role="img" aria-label="Contributors for ${escapeXml(repo)}">`,
     `<rect width="100%" height="100%" rx="14" fill="transparent"/>`,
+    `<title>Contributors for ${escapeXml(repo)}</title>`,
     avatars,
+    watermark,
     `</svg>`,
   ].join("");
 }
