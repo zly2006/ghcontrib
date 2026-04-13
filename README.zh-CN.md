@@ -2,7 +2,7 @@
 
 一个部署在 Cloudflare Pages 上的轻量服务，用来生成 GitHub 仓库贡献者头像 SVG 图。
 
-它可以作为 `contrib.rocks` 的简化替代方案，适合直接嵌入 README、项目主页或文档中。
+`contrib.rocks` 最好的替代方案，适合直接嵌入 README、项目主页或文档中。本项目解决了 `contrib.rocks` 的缓存问题，并提供了一个简单的 API 来动态生成贡献者图片。
 
 ## 功能
 

@@ -4,7 +4,7 @@
 
 A lightweight Cloudflare Pages app that generates an SVG grid of GitHub repository contributors.
 
-It is a simple alternative to `contrib.rocks` and is intended for embedding in READMEs, project pages, and docs.
+Best alternative to `contrib.rocks` and is intended for embedding in READMEs, project pages, and docs. It solves caching issues of `contrib.rocks` and provides a simple API for generating contributor images on the fly.
 
 ## Features
 
