@@ -130,7 +130,7 @@ function renderContributorsSvg(repo, contributors) {
   const width = PADDING_X * 2 + columns * SIZE + (columns - 1) * GAP;
   const height = PADDING_Y * 2 + rows * SIZE + (rows - 1) * GAP;
   const watermark = [
-    `<text x="${width - PADDING_X}" y="${height - 8}" fill="#cbd5e1" opacity="0.2" font-size="10" font-family="ui-sans-serif, system-ui, sans-serif" text-anchor="end">`,
+    `<text x="${width - PADDING_X}" y="${height - 8}" opacity="0.2" font-size="10" font-family="ui-sans-serif, system-ui, sans-serif" text-anchor="end">`,
     `ghcontrib.pages.dev`,
     `</text>`,
   ].join("");
