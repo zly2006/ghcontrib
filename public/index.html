@@ -147,11 +147,11 @@
             </button>
           </div>
         </div>
-        <img
+        <div
           id="preview"
-          alt="Repository contributors preview"
-          src="/image?repo=zly2006/ghcontrib"
-        />
+          class="preview-svg"
+          aria-label="Repository contributors preview"
+        ></div>
         <textarea id="snippet" rows="3" readonly></textarea>
         <div id="copy-status" class="copy-status" aria-live="polite"></div>
       </div>
@@ -173,6 +173,10 @@
         return `ghcontrib.pages.dev/image?repo=${encodeURIComponent(repo)}`;
       }
 
+      function buildPreviewUrl(repo) {
+        return `/image?repo=${encodeURIComponent(repo)}`;
+      }
+
       function buildMarkdown(repo, imageUrl) {
         return `[![Contributors](${imageUrl})](https://github.com/${repo}/graphs/contributors)`;
       }
@@ -182,17 +186,24 @@
         copyStatus.textContent = `${label} copied.`;
       }
 
-      function render(repo) {
+      async function render(repo) {
         currentImageUrl = buildImageUrl(repo);
         currentMarkdown = buildMarkdown(repo, currentImageUrl);
-        preview.src = currentImageUrl;
         snippet.value = currentMarkdown;
         copyStatus.textContent = "";
+        preview.textContent = "Loading preview...";
+
+        try {
+          const response = await fetch(buildPreviewUrl(repo));
+          preview.innerHTML = await response.text();
+        } catch {
+          preview.textContent = "Preview failed to load.";
+        }
       }
 
-      form.addEventListener("submit", (event) => {
+      form.addEventListener("submit", async (event) => {
         event.preventDefault();
-        render(input.value.trim());
+        await render(input.value.trim());
       });
 
       copyUrlButton.addEventListener("click", async () => {

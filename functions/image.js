@@ -114,7 +114,7 @@ function renderContributorsSvg(repo, contributors) {
         `<clipPath id="${clipId}">`,
         `<circle cx="${x + SIZE / 2}" cy="${y + SIZE / 2}" r="${SIZE / 2}" />`,
         `</clipPath>`,
-        `<image href="${escapeXml(contributor.avatarUrl)}" x="${x}" y="${y}" width="${SIZE}" height="${SIZE}" clip-path="url(#${clipId})" />`,
+        `<image xlink:href="${escapeXml(contributor.avatarUrl)}" x="${x}" y="${y}" width="${SIZE}" height="${SIZE}" clip-path="url(#${clipId})" />`,
         `<title>${escapeXml(contributor.login)}</title>`,
       ].join("");
     })
@@ -122,7 +122,7 @@ function renderContributorsSvg(repo, contributors) {
 
   return [
     `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" role="img" aria-label="Contributors for ${escapeXml(repo)}">`,
-    `<rect width="100%" height="100%" rx="14" fill="#ffffff" />`,
+    `<rect width="100%" height="100%" rx="14" fill="#00000000" />`,
     avatars,
     `</svg>`,
   ].join("");
