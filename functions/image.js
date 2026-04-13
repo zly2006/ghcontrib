@@ -2,8 +2,9 @@ const SIZE = 48;
 const GAP = 8;
 const PADDING_X = 20;
 const PADDING_Y = 20;
-const GRID_COLUMNS = 10;
-const MAX_CONTRIBUTORS = 100;
+const GRID_COLUMNS = 9;
+const GRID_ROWS = 5;
+const MAX_CONTRIBUTORS = GRID_COLUMNS * GRID_ROWS;
 
 export async function onRequestGet(context) {
   const url = new URL(context.request.url);
@@ -28,8 +29,8 @@ export async function onRequestGet(context) {
     }
 
     const topContributors = contributors
-        .filter(user => user.type !== 'Bot')
-        .slice(0, MAX_CONTRIBUTORS);
+      .filter((user) => user.type !== "Bot")
+      .slice(0, MAX_CONTRIBUTORS);
     const avatars = topContributors.map((contributor) => ({
       ...contributor,
       avatarUrl: buildAvatarUrl(contributor.avatar_url),
@@ -50,7 +51,7 @@ export async function onRequestGet(context) {
 
 async function fetchContributors(repo, token) {
   const apiUrl = new URL(`https://api.github.com/repos/${repo}/contributors`);
-  apiUrl.searchParams.set("per_page", String(MAX_CONTRIBUTORS));
+  apiUrl.searchParams.set("per_page", "64"); // 多获取一点以便 filter
 
   const headers = {
     Accept: "application/vnd.github+json",
@@ -98,7 +99,7 @@ function buildAvatarUrl(avatarUrl) {
 
 function renderContributorsSvg(repo, contributors) {
   const columns = GRID_COLUMNS;
-  const rows = Math.ceil(contributors.length / columns);
+  const rows = Math.min(GRID_ROWS, Math.ceil(contributors.length / columns));
   const width = PADDING_X * 2 + columns * SIZE + (columns - 1) * GAP;
   const height = PADDING_Y * 2 + rows * SIZE + (rows - 1) * GAP;
 
