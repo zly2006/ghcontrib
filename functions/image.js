@@ -142,7 +142,9 @@ function renderContributorsSvg(repo, contributors) {
         `<clipPath id="${clipId}">`,
         `<circle cx="${x + SIZE / 2}" cy="${y + SIZE / 2}" r="${SIZE / 2}" />`,
         `</clipPath>`,
+        `<a href="https://github.com/${contributor.login}" target="_blank" rel="noopener">`,
         `<image href="${contributor.dataUrl}" x="${x}" y="${y}" width="${SIZE}" height="${SIZE}" clip-path="url(#${clipId})" />`,
+        `</a>`,
         `<title>${escapeXml(contributor.login)}</title>`,
       ].join("");
     })
